@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Skillcef - Learn by Building</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: white;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      color: #111;
+      border-radius: 20px;
+      padding: 25px;
+      margin-top: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    h1 span {
+      color: #facc15;
+    }
+
+    p.subtitle {
+      text-align: center;
+      font-size: 1.2rem;
+      color: #cbd5f5;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .feature {
+      background: rgba(255,255,255,0.1);
+      padding: 10px 15px;
+      border-radius: 12px;
+      font-size: 14px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      background: #f97316;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .qr {
+      text-align: center;
+    }
+
+    .qr img {
+      width: 200px;
+      margin: 20px 0;
+    }
+
+    .whatsapp-btn {
+      background: #25D366;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- HERO -->
+  <h1>Learn Coding by <span>Building Real Projects</span></h1>
+  <p class="subtitle">Create games, apps, websites & more 🚀</p>
+
+  <div class="features">
+    <div class="feature">Beginner Friendly</div>
+    <div class="feature">Hands-on Projects</div>
+    <div class="feature">No Boring Theory</div>
+  </div>
+
+  <!-- FORM -->
+  <div class="card" id="formCard">
+    <h2>Get Started Today</h2>
+
+    <form id="leadForm">
+      <input placeholder="Name" id="name" required>
+      <input placeholder="Email" id="email" required>
+      <input placeholder="Phone (WhatsApp preferred)" id="phone">
+
+      <select id="role">
+        <option>Student</option>
+        <option>Working Professional</option>
+        <option>Parent</option>
+      </select>
+
+      <select id="age">
+        <option>10-14</option>
+        <option>15-18</option>
+        <option>18+</option>
+      </select>
+
+      <select id="interest">
+        <option>Games</option>
+        <option>Apps</option>
+        <option>Websites</option>
+        <option>Robotics</option>
+      </select>
+
+      <button type="submit">Continue →</button>
+    </form>
+  </div>
+
+  <!-- PAYMENT -->
+  <div class="card hidden" id="paymentCard">
+    <h2>Complete Your Booking 💳</h2>
+    <p>Scan & Pay to unlock your first project</p>
+
+    <div class="qr">
+      <img src="YOUR_QR_IMAGE_LINK" alt="QR Code">
+    </div>
+
+    <p>After payment, confirm below:</p>
+
+    <a id="whatsappLink" target="_blank">
+      <button class="whatsapp-btn">Confirm on WhatsApp</button>
+    </a>
+  </div>
+
+</div>
+
+<script>
+document.getElementById("leadForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const data = {
+    name: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    phone: document.getElementById("phone").value,
+    role: document.getElementById("role").value,
+    age: document.getElementById("age").value,
+    interest: document.getElementById("interest").value
+  };
+
+  // Send to Google Sheets
+  fetch("YOUR_GOOGLE_SCRIPT_URL", {
+    method: "POST",
+    body: JSON.stringify(data)
+  });
+
+  // Switch UI
+  document.getElementById("formCard").classList.add("hidden");
+  document.getElementById("paymentCard").classList.remove("hidden");
+
+  // WhatsApp message
+  const message = `Hi, I just signed up on Skillcef.
+Name: ${data.name}
+Interest: ${data.interest}`;
+
+  document.getElementById("whatsappLink").href =
+    "https://wa.me/YOUR_NUMBER?text=" + encodeURIComponent(message);
+});
+</script>
+
+</body>
+</html>
